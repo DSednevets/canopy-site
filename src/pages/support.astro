@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { VENDOR, SITE, u } from '../config';
+
+const faq = [
+  ['Does Canopy change or delete my Jira work items?', 'Only when you ask it to: dragging to a new parent or group, editing a cell, adding a child, or copying values to Jira. Each change is made as you, with your Jira permissions, and logged. Removing or hiding a row never deletes the work item.'],
+  ['Why does a colleague see a different total?', 'Totals count only the work items each person can see in Jira, so people with different permissions may see different totals on the same row.'],
+  ['Can I build trees deeper than epics on Jira Standard?', 'Yes. Use a link type as the parent relation and start from the Tree from links template. Canopy follows links up to 10 levels down.'],
+  ['How big can a structure be?', 'Up to 5,000 rows. If a rule would add more, it is cut at the limit and a notice names the rule.'],
+  ['How quickly does a tree update?', 'About a minute after work items change in Jira, unless automatic updates are paused for that structure.'],
+  ['Can I move my trees from another tool?', 'Yes. Export them to Excel from the other tool, then use + New structure › Import from Excel or CSV. Canopy reads the hierarchy and the work item keys.'],
+  ['Does Canopy send our data anywhere?', 'No. Canopy runs entirely on Atlassian Forge and declares no external network access. See the Security page for details.'],
+  ['Who can see a structure?', 'The people, groups and project roles it is shared with, plus its owner and Jira admins. Everyone still sees only the work items Jira lets them see.'],
+  ['Does it work in Confluence and on dashboards?', 'Yes. Add the Canopy structure gadget to a Jira dashboard or insert the Canopy structure macro on a Confluence page.'],
+  ['How do I buy or extend a licence?', 'Through Atlassian Marketplace. Start a free trial from the listing; Atlassian handles quotes, invoices and payment.'],
+];
+---
+
+<Base title="Support" description="Contact Canopy support, response times, what to include, and answers to common questions.">
+  <article class="page">
+    <h1>Support</h1>
+    <p class="lead">Email <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a>. We reply within {VENDOR.responseTime}.</p>
+
+    <div class="table-wrap">
+      <table class="t">
+        <tbody>
+          <tr><th scope="row">Email</th><td><a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a></td></tr>
+          <tr><th scope="row">First response</th><td>Within {VENDOR.responseTime}</td></tr>
+          <tr><th scope="row">Hours</th><td>{VENDOR.supportHours}</td></tr>
+          <tr><th scope="row">Language</th><td>English</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="what-to-include">What to include</h2>
+    <ul>
+      <li>Your Jira site address (for example, <code>yourcompany.atlassian.net</code>).</li>
+      <li>The structure name and, if relevant, the view.</li>
+      <li>What you did, what you expected and what you saw.</li>
+      <li>A screenshot, if it helps. Please hide anything confidential.</li>
+    </ul>
+    <p>We have no access to your site's data, so details from you are the only way we can reproduce a problem.</p>
+
+    <h2 id="security">Security issues</h2>
+    <p>To report a vulnerability, email <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a> with "Security" in the subject. See the <a href={u('security/')}>Security page</a>.</p>
+
+    <h2 id="self-help">Before you write</h2>
+    <p>Most answers are in the <a href={u('docs/')}>documentation</a>; <a href={u('docs/troubleshooting/')}>Troubleshooting</a> covers the common cases.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    {faq.map(([q, a]) => (
+      <details class="faq"><summary>{q}</summary><p>{a}</p></details>
+    ))}
+
+    <div class="btns">
+      <a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free on Atlassian Marketplace</a>
+      <a class="btn" href={u('docs/')}>Read the docs</a>
+    </div>
+  </article>
+</Base>

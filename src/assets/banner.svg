@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="548" viewBox="0 0 1120 548">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14744A"/><stop offset="1" stop-color="#0B4F33"/></linearGradient></defs>
+  <rect width="1120" height="548" fill="url(#bg)"/>
+  <g transform="translate(72,92) scale(1.5)">
+    <rect width="64" height="64" rx="14" fill="#0E5E3C"/><path d="M8 33C8 19 19 9 32 9s24 10 24 24Z" fill="#3DBE7E"/>
+    <rect x="24" y="19" width="16" height="9" rx="2.5" fill="#fff"/><rect x="10" y="41" width="14" height="9" rx="2.5" fill="#fff"/><rect x="25" y="41" width="14" height="9" rx="2.5" fill="#fff"/><rect x="40" y="41" width="14" height="9" rx="2.5" fill="#fff"/>
+    <path d="M32 27v9M17 36h30M17 36v5M32 36v5M47 36v5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="72" y="250" font-family="Inter, DejaVu Sans, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF">Canopy</text>
+  <text x="72" y="300" font-family="Inter, DejaVu Sans, sans-serif" font-size="26" fill="#D7F2E3">Work item trees for Jira</text>
+  <text x="72" y="370" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#BFE6D0">Epics, stories and sub-tasks across projects —</text>
+  <text x="72" y="400" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" fill="#BFE6D0">one living tree with progress and totals.</text>
+  <g transform="translate(600,70)" font-family="Inter, DejaVu Sans, sans-serif" font-size="17">
+    <rect width="460" height="408" rx="14" fill="#FFFFFF"/>
+    <rect width="460" height="44" rx="14" fill="#F3F6F4"/><rect y="30" width="460" height="14" fill="#F3F6F4"/>
+    <text x="20" y="28" fill="#5B6472" font-size="14" font-weight="600">Work item</text><text x="330" y="28" fill="#5B6472" font-size="14" font-weight="600">Progress</text>
+    <g fill="#1F2A37">
+      <path d="M20 69l10 0l-5 7z" fill="#5B6472"/><text x="38" y="80" font-weight="700">Checkout redesign</text>
+      <path d="M44 111l10 0l-5 7z" fill="#5B6472"/><text x="62" y="122">Payment step UI</text>
+      <text x="74" y="164">Validate card form</text>
+      <text x="74" y="206">Error and retry states</text>
+      <text x="44" y="248">Update API contract</text>
+      <path d="M22 276l7 5l-7 5z" fill="#5B6472"/><text x="38" y="290" font-weight="700">Onboarding v2</text>
+      <path d="M22 318l7 5l-7 5z" fill="#5B6472"/><text x="38" y="332" font-weight="700">Mobile performance</text>
+      <path d="M22 360l7 5l-7 5z" fill="#5B6472"/><text x="38" y="374" font-weight="700">Release 4.2</text>
+    </g>
+    <g>
+      <rect x="330" y="70" width="100" height="8" rx="4" fill="#E5E7EB"/><rect x="330" y="70" width="60" height="8" rx="4" fill="#22A06B"/>
+      <rect x="330" y="112" width="100" height="8" rx="4" fill="#E5E7EB"/><rect x="330" y="112" width="50" height="8" rx="4" fill="#22A06B"/>
+      <rect x="330" y="238" width="100" height="8" rx="4" fill="#22A06B"/>
+      <rect x="330" y="280" width="100" height="8" rx="4" fill="#E5E7EB"/><rect x="330" y="280" width="20" height="8" rx="4" fill="#22A06B"/>
+      <rect x="330" y="322" width="100" height="8" rx="4" fill="#E5E7EB"/><rect x="330" y="322" width="45" height="8" rx="4" fill="#22A06B"/>
+      <rect x="330" y="364" width="100" height="8" rx="4" fill="#E5E7EB"/><rect x="330" y="364" width="80" height="8" rx="4" fill="#22A06B"/>
+    </g>
+    <g stroke="#EEF0F3"><line x1="0" y1="98" x2="460" y2="98"/><line x1="0" y1="140" x2="460" y2="140"/><line x1="0" y1="182" x2="460" y2="182"/><line x1="0" y1="224" x2="460" y2="224"/><line x1="0" y1="266" x2="460" y2="266"/><line x1="0" y1="308" x2="460" y2="308"/><line x1="0" y1="350" x2="460" y2="350"/></g>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import TreeDemo from '../components/TreeDemo.astro';
+import { SITE, u } from '../config';
+
+const templates = [
+  ['Epics → stories → sub-tasks', 'The full hierarchy of one or more projects, with progress.'],
+  ['Tree from links', 'Epics inside epics on Jira Standard, built from a link type up to 10 levels deep.'],
+  ['Portfolio across projects', 'Epics from several projects, grouped by project.'],
+  ['Team workload', 'Open work grouped by assignee, with story-point totals.'],
+  ['From a board', 'Everything on a Scrum or Kanban board.'],
+  ['Release tracker', 'Work grouped by fix version, then by status.'],
+];
+---
+
+<Base title="Canopy" description={`${SITE.tagline} Trees of epics, stories and sub-tasks for Jira Cloud, built by rules and kept up to date.`}>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">Work item trees for Jira Cloud</span>
+        <h1>See all your Jira work as one tree</h1>
+        <p class="lead">Epics, stories and sub-tasks across projects, with progress and totals that roll up — and stay current as Jira changes.</p>
+        <div class="btns">
+          <a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free on Atlassian Marketplace</a>
+          <a class="btn" href={u('docs/')}>Get started in 5 minutes</a>
+        </div>
+        <p class="hero-note">Runs entirely on Atlassian Forge. Your data never leaves Atlassian.</p>
+      </div>
+      <TreeDemo />
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Everything a plan needs, in one view</h2>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1" /><rect x="3" y="15" width="6" height="4" rx="1" /><rect x="15" y="15" width="6" height="4" rx="1" /><path d="M12 7v4M6 15v-4h12v4" /></svg></div>
+          <h3>Every level of work in one tree</h3>
+          <p>Start from a template and get a tree of epics, stories and sub-tasks across projects in under a minute. Rules keep it current as Jira changes.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></div>
+          <h3>Progress and totals that roll up</h3>
+          <p>Add Progress, Σ Story points, remaining estimate, time in status, days overdue, any Jira field, or your own formula. Each person sees totals over what they can see.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M12 2v20" /></svg></div>
+          <h3>Reorganise Jira without leaving the tree</h3>
+          <p>Change a parent or a status by dragging, edit in place, add child work items, and copy computed values back to Jira — with undo, revert and a change log.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">How it works</span>
+        <h2>A tree in three steps</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Pick a template</h3><p>Choose the projects or a board. Canopy suggests the rules.</p></li>
+        <li><h3>Rules build the tree</h3><p>Add by JQL or board, show children and linked items, group and sort. Preview before you apply.</p></li>
+        <li><h3>It keeps itself current</h3><p>About a minute after work items change in Jira, the tree is rebuilt. Pause it while you reorganise.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="eyebrow">Templates</span>
+        <h2>Start from the view you need</h2>
+      </div>
+      <div class="grid3">
+        {templates.map(([t, d]) => (
+          <div class="card"><h3>{t}</h3><p class="muted">{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="trust">
+        <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+        <div>
+          <h2>Runs on Atlassian</h2>
+          <p>Canopy runs entirely on Atlassian Forge, with no servers of its own and no external network access. Work item text is read live and never stored. Everyone sees only what Jira lets them see.</p>
+        </div>
+        <a class="btn" href={u('security/')}>Security details</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap grid2" style="align-items:center">
+      <div>
+        <span class="eyebrow">Coming from Structure?</span>
+        <h2>Familiar trees, built for Jira Cloud on Forge</h2>
+        <p>Canopy covers the everyday tree work: rule-built hierarchies, roll-up columns and formulas, manual folders, editing Jira from the tree. Import your existing trees from an Excel export.</p>
+        <a href={u('compare/')}>Compare Canopy, Structure and Jira plans →</a>
+      </div>
+      <div class="card">
+        <h3>Deeper trees on Jira Standard</h3>
+        <p>Jira Standard has one level above stories. Canopy builds epics inside epics from a link type, up to 10 levels, and dragging a row moves the link.</p>
+        <a href={u('docs/deep-trees/')}>How trees from links work →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Try Canopy on your Jira site</h2>
+    <p>Free trial through Atlassian Marketplace. Billing is handled by Atlassian.</p>
+    <div class="btns">
+      <a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free</a>
+      <a class="btn" href={u('docs/')}>Docs</a>
+      <a class="btn" href={u('support/')}>Support</a>
+    </div>
+  </section>
+</Base>

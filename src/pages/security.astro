@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { VENDOR, SITE, u } from '../config';
+
+const scopes = [
+  ['read:jira-work', 'Read work items, fields, links and JQL results to build trees and compute columns.'],
+  ['write:jira-work', 'Make the changes users ask for: change a parent or a field, edit a cell, create a child work item, copy values to a field, move a link.'],
+  ['read:jira-user', 'Show assignees and resolve people for sharing settings.'],
+  ['read:project:jira', 'List projects for templates and settings.'],
+  ['read:board-scope:jira-software', 'Read boards for the "From a board" template and rule.'],
+  ['read:board-scope.admin:jira-software', 'Read a board\'s filter so a tree follows later changes to the board.'],
+  ['storage:app', 'Keep structure definitions, generated trees and settings in Forge storage.'],
+];
+---
+
+<Base title="Security" description="Where Canopy stores data, what it stores, the Jira permissions it requests and why, and how data is deleted.">
+  <article class="page">
+    <h1>Security</h1>
+    <p class="lead">Canopy runs entirely on Atlassian Forge. It has no servers of its own, declares no external network access and sends no data outside Atlassian.</p>
+
+    <ul class="toc">
+      <li><a href="#where">Where data lives</a></li>
+      <li><a href="#what">What is stored</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#access-control">Access control</a></li>
+      <li><a href="#deletion">Deletion</a></li>
+      <li><a href="#report">Report a vulnerability</a></li>
+    </ul>
+
+    <h2 id="where">Where data lives</h2>
+    <ul>
+      <li>Canopy's code runs on Atlassian Forge, inside Atlassian's cloud.</li>
+      <li>Its data is kept in Forge storage hosted by Atlassian for your site and follows Atlassian's data residency and security practices for Forge.</li>
+      <li>Apps like this qualify for Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/runs-on-atlassian/">Runs on Atlassian</a> programme, shown as a badge on the Marketplace listing.</li>
+      <li>We, the vendor, have no access to your site's data.</li>
+    </ul>
+
+    <h2 id="what">What is stored</h2>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>Stored</th><th>Not stored</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Structure definitions: rules (including JQL), columns, formulas, views, folders, sharing settings, owner.</td>
+            <td>Work item summaries, descriptions and comments.</td>
+          </tr>
+          <tr>
+            <td>The latest generated tree: work item and project IDs, the tree's shape, and numbers and dates used by columns.</td>
+            <td>Field values shown in the grid; they are read live from Jira with the viewer's permissions.</td>
+          </tr>
+          <tr>
+            <td>Per-person favourites and filters; app settings; a change log (last 200 entries per structure).</td>
+            <td>Anything outside your Atlassian site.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The full list is in the <a href={u('legal/privacy/')}>Privacy policy</a>.</p>
+
+    <h2 id="permissions">Permissions Canopy requests</h2>
+    <p>These are the Forge scopes in Canopy's manifest. Jira shows them when an admin installs the app.</p>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>Scope</th><th>Why</th></tr></thead>
+        <tbody>
+          {scopes.map(([s, why]) => <tr><td><code>{s}</code></td><td>{why}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>Canopy requests no external network access (no <code>fetch</code> egress in its manifest).</p>
+
+    <h2 id="access-control">Access control</h2>
+    <ul>
+      <li>Jira permissions always apply. People see only the work items Jira lets them see; restricted items appear as placeholders and are left out of totals.</li>
+      <li>Changes to Jira are made as the person who asks for them, with their permissions, and logged.</li>
+      <li>Changing Jira from a tree is off until a structure owner turns on <strong>Jira changes</strong>.</li>
+      <li>Admins choose which groups may use Canopy and create structures. Structures are shared with people, groups or project roles at four levels, from View to Full control.</li>
+    </ul>
+
+    <h2 id="deletion">Deletion</h2>
+    <p>Deleting a structure deletes its definition, tree and change log. When Canopy is uninstalled, Atlassian deletes its Forge storage for your site according to the Forge data retention policy. Uninstalling never deletes Jira work items.</p>
+
+    <h2 id="report">Report a vulnerability</h2>
+    <p>Email <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a> with "Security" in the subject. We acknowledge reports within {VENDOR.responseTime}.</p>
+
+    <div class="btns">
+      <a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free on Atlassian Marketplace</a>
+      <a class="btn" href={u('docs/admin/')}>Admin guide</a>
+    </div>
+  </article>
+</Base>

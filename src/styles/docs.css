@@ -1,0 +1,19 @@
+/* Starlight theme: Canopy greens, 16px+ body. */
+:root {
+  --sl-font: Inter, ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sl-text-base: 1.0625rem;
+  --sl-color-accent-low: #173a2a;
+  --sl-color-accent: #2fa36b;
+  --sl-color-accent-high: #a7ebc6;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d3efe0;
+  --sl-color-accent: #14744a;
+  --sl-color-accent-high: #0b4f33;
+}
+.docs-nav { display: flex; align-items: center; gap: 1rem; font-size: var(--sl-text-sm); }
+.docs-nav a { color: var(--sl-color-gray-2); text-decoration: none; font-weight: 500; }
+.docs-nav a:hover { color: var(--sl-color-white); }
+.docs-nav a.try { background: var(--sl-color-accent); color: #fff; padding: .4rem .8rem; border-radius: .5rem; font-weight: 600; }
+:root[data-theme='light'] .docs-nav a.try { color: #fff; }
+.docs-nav a.try:hover { filter: brightness(1.1); color: #fff; }

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, u } from '../config';
+
+const faq = [
+  ['How is the price calculated?', 'By the number of users on your Jira Cloud site, in the tiers Atlassian Marketplace uses for all apps. The current prices are on the Pricing tab of the Marketplace listing.'],
+  ['Is there a free trial?', 'Yes. Start it from the Marketplace listing. Atlassian sets the trial length; it is shown when you start.'],
+  ['Who sends the invoice?', 'Atlassian. Quotes, invoices, payment and renewals all go through Atlassian, together with your other Marketplace apps.'],
+  ['What happens when the trial ends?', 'If you do not subscribe, Canopy stops working on your site. Your Jira work items are not affected.'],
+];
+---
+
+<Base title="Pricing" description="How Canopy is priced: free trial, billed through Atlassian Marketplace by the number of Jira users.">
+  <article class="page">
+    <span class="eyebrow">Pricing</span>
+    <h1>Simple, through Atlassian</h1>
+    <p class="lead">Start with a free trial. Canopy is billed by Atlassian, per Jira user, in the same tiers as every Marketplace app.</p>
+
+    <div class="grid3" style="margin:32px 0">
+      <div class="card"><h3>Free trial</h3><p class="muted">Install from the Marketplace listing and try it on your real data.</p></div>
+      <div class="card"><h3>Per user</h3><p class="muted">The price follows the number of users on your Jira site.</p></div>
+      <div class="card"><h3>Billed by Atlassian</h3><p class="muted">One invoice with your other Atlassian apps.</p></div>
+    </div>
+
+    <div class="btns">
+      <a class="btn btn-p" href={SITE.marketplacePricingUrl}>See prices on Atlassian Marketplace</a>
+      <a class="btn" href={SITE.marketplaceUrl}>Start free trial</a>
+    </div>
+
+    <h2 id="fit">Who Canopy is built for</h2>
+    <p>Teams on Jira Cloud — including Jira Standard — that plan across several projects and need more than one level above stories. It is tuned for sites with 250 to 1,000 users, with up to 5,000 rows per structure.</p>
+
+    <h2 id="faq">Billing questions</h2>
+    {faq.map(([q, a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+
+    <p style="margin-top:32px">Other questions? See <a href={u('support/')}>Support</a>.</p>
+  </article>
+</Base>

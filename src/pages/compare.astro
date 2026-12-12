@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, u } from '../config';
+---
+
+<Base title="Compare" description="How Canopy compares with Jira's built-in hierarchy and with other tree apps for Jira Cloud.">
+  <article class="page">
+    <h1>Compare</h1>
+    <p class="lead">A side-by-side comparison with Structure by Tempo and Jira's built-in plans is being checked line by line against public sources. Until then, here is what Canopy adds to Jira Standard.</p>
+
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>Need</th><th>Jira Standard on its own</th><th>With Canopy</th></tr></thead>
+        <tbody>
+          <tr><td>Levels above stories</td><td>One (the epic)</td><td>Epics inside epics from a link type, up to 10 levels</td></tr>
+          <tr><td>One tree across projects</td><td>—</td><td>Rules add work by JQL or board, from any projects you choose</td></tr>
+          <tr><td>Roll-up totals</td><td>—</td><td>Σ columns and formulas over everything under an item</td></tr>
+          <tr><td>Reorganise by dragging</td><td>—</td><td>Change parent, status or another grouped field by dragging</td></tr>
+          <tr><td>Where data is kept</td><td>Atlassian cloud</td><td>Atlassian cloud too — Canopy runs on Forge with no external servers</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="moving">Moving from another tree app</h2>
+    <p>Export your trees to Excel from the other app, then use <strong>+ New structure › Import from Excel or CSV</strong>. Canopy reads the hierarchy and the work item keys. See <a href={u('docs/import-export/')}>Import and export</a>.</p>
+
+    <div class="btns"><a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free on Atlassian Marketplace</a></div>
+  </article>
+</Base>

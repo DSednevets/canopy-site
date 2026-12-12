@@ -1,0 +1,35 @@
+---
+// Illustration of a Canopy tree until the real 1840×900 screenshot is captured.
+const rows = [
+  { d: 0, tw: '▾', t: 'Epic', k: 'SPK-12', s: 'Checkout redesign', p: 64, sp: 55 },
+  { d: 1, tw: '▾', t: 'Story', k: 'SPK-31', s: 'Saved payment methods', p: 100, sp: 13 },
+  { d: 2, tw: '', t: 'Sub-task', k: 'SPK-44', s: 'Card vault API', p: 100, sp: 5 },
+  { d: 2, tw: '', t: 'Sub-task', k: 'SPK-45', s: 'UI for saved cards', p: 100, sp: 8 },
+  { d: 1, tw: '▸', t: 'Story', k: 'SPK-32', s: 'One-page checkout', p: 50, sp: 21 },
+  { d: 1, tw: '▸', t: 'Story', k: 'WEB-208', s: 'Address autocomplete', p: 33, sp: 21 },
+  { d: 0, tw: '▸', t: 'Epic', k: 'SPK-13', s: 'Mobile performance', p: 20, sp: 34 },
+];
+---
+
+<figure class="frame" aria-label="Example Canopy tree: epics, stories and sub-tasks with Progress and story-point (SP) totals">
+  <div class="frame-bar">
+    <span>Q1 delivery</span>
+    <span class="pill">Epics → stories → sub-tasks</span>
+  </div>
+  <div class="frame-scroll">
+    <table class="tree">
+      <thead><tr><th scope="col">Work item</th><th scope="col" class="num">Progress</th><th scope="col" class="num">Σ SP</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td style={`padding-left:${12 + r.d * 22}px`}>
+              <span class="tw" aria-hidden="true">{r.tw}</span><span class="t">{r.t}</span><span class="k">{r.k}</span>{r.s}
+            </td>
+            <td class="num"><span class="pb"><i><b style={`width:${r.p}%`}></b></i>{r.p}%</span></td>
+            <td class="num">{r.sp}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</figure>

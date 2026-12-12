@@ -1,0 +1,12 @@
+---
+// Replaces Starlight's social icons slot: links back to the marketing pages.
+import { SITE, u } from '../config';
+---
+
+<nav class="docs-nav" aria-label="Site">
+  <a href={u('')}>Home</a>
+  <a href={u('features/')}>Features</a>
+  <a href={u('security/')}>Security</a>
+  <a href={u('support/')}>Support</a>
+  <a class="try" href={SITE.marketplaceUrl}>Try it free</a>
+</nav>

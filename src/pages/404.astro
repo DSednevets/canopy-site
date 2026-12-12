@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../config';
+---
+
+<Base title="Page not found" description="This page does not exist.">
+  <article class="page" style="text-align:center">
+    <h1>Page not found</h1>
+    <p class="lead">The page you are looking for has moved or never existed.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn btn-p" href={u('')}>Home</a>
+      <a class="btn" href={u('docs/')}>Docs</a>
+      <a class="btn" href={u('support/')}>Support</a>
+    </div>
+  </article>
+</Base>

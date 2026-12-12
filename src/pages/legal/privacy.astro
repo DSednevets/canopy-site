@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { VENDOR, LEGAL, u } from '../../config';
+---
+
+<Base title="Privacy policy" description="What data Canopy for Jira stores, where it is kept, who can access it and how it is deleted.">
+  <article class="page">
+    <h1>Privacy policy</h1>
+    <p class="meta">Effective: {LEGAL.privacyEffective}</p>
+
+    <p>This policy explains what data the Canopy app for Jira Cloud and Confluence Cloud ("Canopy", "the app") handles, where it is kept and how it is protected. It also covers this website. Canopy is provided by <strong>{VENDOR.legalName}</strong> ("we", "us").</p>
+
+    <h2 id="summary">Summary</h2>
+    <ul>
+      <li>Canopy runs entirely on Atlassian Forge, Atlassian's cloud platform for apps. It has no servers of its own and sends no data outside Atlassian.</li>
+      <li>It stores only what it needs to show your structures. Work item text (summaries, descriptions, comments) is read live from Jira and is not stored.</li>
+      <li>We do not sell, share or use your data for advertising or analytics, and we cannot see it.</li>
+    </ul>
+
+    <h2 id="stored">What Canopy stores</h2>
+    <p>Canopy stores the following in Forge storage, which Atlassian hosts for your site:</p>
+    <ol>
+      <li><strong>Structure definitions</strong> — names, descriptions, rules (including JQL queries), columns and formulas, views, folders and their labels, manual arrangement, sharing settings (Atlassian account IDs, group IDs and project role IDs) and the owner's Atlassian account ID.</li>
+      <li><strong>Generated trees</strong> — for each structure, the latest tree: work item and project IDs, the tree's shape, and values needed for totals and formulas (numbers and dates from the fields your columns use; status category, status, work type and priority names; creation date). Kept compressed and replaced on every update.</li>
+      <li><strong>Per-person settings</strong> — favourite structures and personal filters, linked to an Atlassian account ID.</li>
+      <li><strong>Change log</strong> — when someone changes Jira from Canopy (parent, field value, inline edit, copy to Jira): who, when, which work item and field, and the old and new values. Kept up to the last 200 entries per structure; "copy to Jira" runs keep old values for 7 days so they can be reverted.</li>
+      <li><strong>App settings</strong> — groups allowed to use Canopy or create structures, chosen by a Jira admin.</li>
+    </ol>
+    <p>Your browser may also keep a few display preferences (for example, panel collapsed, column widths, last view) in its local storage.</p>
+
+    <h2 id="not-stored">What Canopy reads but does not store</h2>
+    <p>Summaries, assignees, statuses and other field values shown in the grid are read from Jira when you view them, with your own permissions, and are not stored by the app.</p>
+
+    <h2 id="use">How data is used</h2>
+    <p>Only to provide Canopy's features to your site: building and showing structures, computing totals and formulas, and making the Jira changes your users request. Changes to Jira are always made as the person who asks for them.</p>
+
+    <h2 id="access">Who can access it</h2>
+    <ul>
+      <li><strong>Your users</strong>, according to the structure's sharing settings and their Jira permissions. People see only the work items Jira lets them see.</li>
+      <li><strong>Atlassian</strong>, as the host of the Forge platform, under the Atlassian Cloud terms and privacy policy.</li>
+      <li><strong>Not us.</strong> We have no access to your site's data. If you send us data for support (for example, a screenshot), we use it only to help you and delete it when the issue is closed.</li>
+    </ul>
+
+    <h2 id="location">Data location and security</h2>
+    <p>Data stays in Atlassian's cloud for your site and follows Atlassian's data residency and security practices for Forge. Canopy declares no external network access. More detail is on the <a href={u('security/')}>Security page</a>.</p>
+
+    <h2 id="retention">Retention and deletion</h2>
+    <p>Data is kept while Canopy is installed. Deleting a structure deletes its definition, tree and change log. When the app is uninstalled, Atlassian deletes its Forge storage for your site according to the Forge platform's data retention policy.</p>
+
+    <h2 id="website">This website</h2>
+    <p>This website does not use cookies, has no forms and does not collect personal data. Visit statistics, if enabled, are counted without cookies and without identifying visitors. If you email us, we use your message only to reply.</p>
+
+    <h2 id="rights">Your rights</h2>
+    <p>Most requests (access, correction, deletion) can be handled directly in Canopy or by your Jira admin. For anything else, contact us at <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a>.</p>
+
+    <h2 id="changes">Changes</h2>
+    <p>We will update this page when the app's data handling changes, and change the date above.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>{VENDOR.legalName}, {VENDOR.address} — <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a></p>
+  </article>
+</Base>

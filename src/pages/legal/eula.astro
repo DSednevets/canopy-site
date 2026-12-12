@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { VENDOR, LEGAL, u } from '../../config';
+---
+
+<Base title="End user license agreement" description="The license terms that apply to Canopy for Jira Cloud.">
+  <article class="page">
+    <h1>End user license agreement</h1>
+    <p class="meta">Effective: {LEGAL.privacyEffective}</p>
+
+    <p>This agreement is between you (the Atlassian customer whose site uses Canopy) and <strong>{VENDOR.legalName}</strong> ("we", "us"). You accept it when you install, try or use Canopy. Buying, renewing and refunds go through Atlassian Marketplace and follow the <a href="https://www.atlassian.com/licensing/marketplace/termsofuse">Atlassian Marketplace Terms of Use</a>.</p>
+
+    <h2 id="licence">1. Licence</h2>
+    <p>While you hold a valid trial or paid subscription bought through Atlassian Marketplace, we grant you a non-exclusive, non-transferable right to use Canopy on the Jira Cloud site it is installed on, for the users covered by that subscription.</p>
+
+    <h2 id="restrictions">2. Restrictions</h2>
+    <p>You may not resell, sublicense or rent Canopy, reverse engineer it except where the law allows, or use it to build a competing product.</p>
+
+    <h2 id="data">3. Your data</h2>
+    <p>Your data stays yours. Canopy runs on Atlassian Forge and handles data as described in our <a href={u('legal/privacy/')}>Privacy policy</a>.</p>
+
+    <h2 id="support">4. Support and updates</h2>
+    <p>We provide support as described on the <a href={u('support/')}>Support page</a> and may update Canopy to fix problems and add features.</p>
+
+    <h2 id="warranty">5. Warranty</h2>
+    <p>Canopy is provided "as is". To the extent the law allows, we disclaim all implied warranties, including fitness for a particular purpose.</p>
+
+    <h2 id="liability">6. Liability</h2>
+    <p>To the extent the law allows, our total liability under this agreement is limited to the amount you paid for Canopy in the 12 months before the claim. We are not liable for indirect or consequential losses.</p>
+
+    <h2 id="termination">7. Termination</h2>
+    <p>This agreement ends when your subscription ends or you uninstall Canopy. We may end it if you breach it and do not fix the breach within 30 days of notice.</p>
+
+    <h2 id="changes">8. Changes</h2>
+    <p>We may update this agreement. We will change the date above and, for material changes, give notice on this page at least 30 days in advance.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>{VENDOR.legalName}, {VENDOR.address} — <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a></p>
+  </article>
+</Base>

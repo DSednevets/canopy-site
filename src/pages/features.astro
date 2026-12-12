@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, u } from '../config';
+
+const sections = [
+  {
+    id: 'trees-and-rules', title: 'Trees and rules', shot: 'Automation panel with rules',
+    text: 'Rules build each tree and rebuild it about a minute after Jira changes. Edit a rule and preview the difference before you apply it.',
+    items: ['Add work items by JQL or from a board', 'Show children and linked items, up to 10 levels of links', 'Keep only matching items, group by any field or formula, sort', 'Pause automatic updates while you reorganise'],
+    doc: 'docs/automation-rules/',
+  },
+  {
+    id: 'columns', title: 'Columns, totals and formulas', shot: 'Formula column and column settings',
+    text: 'Ready-made columns answer the usual questions; a formula language of 69 functions answers the rest. A formula error shows in its cell and never breaks the tree.',
+    items: ['Progress, Σ Story points, Σ Remaining estimate, Open children, Time in status', 'Days overdue, Age, Time-tracking progress, Σ Time logged', 'Any Jira field, with Σ totals for numbers', 'Totals over sub-items: SUM, COUNT, AVG, MIN, MAX, JOIN'],
+    doc: 'docs/formulas/',
+  },
+  {
+    id: 'change-jira', title: 'Drag to change Jira', shot: 'Dragging a work item and the "Changed in Jira" message',
+    text: 'When a structure owner turns on Jira changes, the tree becomes a place to reorganise work. Every change is made as you, with your permissions, and logged.',
+    items: ['Drag onto a work item to change its parent', 'Drag onto a group to change that field, such as status', 'Edit summaries, text and numbers in place (F2)', 'Add child work items; turn folders into Jira work items', 'Undo with Ctrl+Z'],
+    doc: 'docs/changing-jira/',
+  },
+  {
+    id: 'copy-to-jira', title: 'Copy values to Jira', shot: 'Copy values to Jira dialog',
+    text: 'Write a column — for example, a formula — into a Jira field for the work items you can see. You can revert a run within 7 days.',
+    items: [], doc: 'docs/changing-jira/#copy-values-to-jira',
+  },
+  {
+    id: 'views-and-filters', title: 'Views and filters', shot: 'View tabs and the Filter panel',
+    text: 'Save sets of columns as named views for different audiences. Search and filter for yourself without changing the structure for others.',
+    items: ['Named views as tabs', 'Search by key or text; parents stay for context', 'Personal JQL filters and shared quick filters'],
+    doc: 'docs/views-and-filters/',
+  },
+  {
+    id: 'deep-trees', title: 'Epics inside epics on Jira Standard', shot: 'Deep tree built from links',
+    text: 'Use a link type as the parent relation and Canopy builds trees deeper than Jira Standard allows. Dragging a row moves the link.',
+    items: [], doc: 'docs/deep-trees/',
+  },
+  {
+    id: 'dashboards-confluence', title: 'Dashboard gadget and Confluence macro', shot: 'Canopy gadget on a Jira dashboard',
+    text: 'Put a structure on a Jira dashboard or a Confluence page, with a chosen view. Viewers still see only what Jira lets them see.',
+    items: [], doc: 'docs/dashboards-and-confluence/',
+  },
+  {
+    id: 'import-export', title: 'Excel import and export', shot: 'Import from Excel or CSV',
+    text: 'Export a tree to Excel or CSV, as shown or fully expanded. Import a hierarchy from a spreadsheet — including Excel exports from other tree tools for Jira.',
+    items: [], doc: 'docs/import-export/',
+  },
+  {
+    id: 'sharing', title: 'Sharing and permissions', shot: 'Settings & sharing dialog',
+    text: 'Share structures with people, groups and project roles at four levels, from View to Full control. Jira permissions always apply; restricted items are hidden and left out of totals.',
+    items: [], doc: 'docs/sharing/',
+  },
+  {
+    id: 'dark-mode', title: 'Dark mode', shot: 'Canopy in the Jira dark theme',
+    text: 'Canopy follows your Jira light or dark theme.',
+    items: [], doc: 'docs/screen/',
+  },
+];
+---
+
+<Base title="Features" description="Rule-built trees, roll-up columns and formulas, drag-and-drop changes to Jira, views, dashboards, Confluence and Excel import for Jira Cloud.">
+  <section class="hero" style="padding-bottom:24px">
+    <div class="wrap">
+      <span class="eyebrow">Features</span>
+      <h1 style="max-width:none">What Canopy does</h1>
+      <p class="lead" style="max-width:60ch">Trees of Jira work items, built by rules, with the columns you need and the power to change Jira from the tree.</p>
+      <ul class="toc">
+        {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <div class="wrap">
+    {sections.map((s) => (
+      <section class="feat" id={s.id}>
+        <div>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          {s.items.length > 0 && <ul>{s.items.map((i) => <li>{i}</li>)}</ul>}
+          <p style="margin-top:12px"><a href={u(s.doc)}>Read in the docs →</a></p>
+        </div>
+        <div class="shot" role="img" aria-label={`Screenshot: ${s.shot}`}>Screenshot: {s.shot}</div>
+      </section>
+    ))}
+  </div>
+  <section class="cta">
+    <h2>See it on your own Jira data</h2>
+    <div class="btns"><a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free on Atlassian Marketplace</a></div>
+  </section>
+</Base>

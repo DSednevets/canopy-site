@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Newest first. Pre-release builds tested on the development site.
+const entries = [
+  { date: '2026-12-12', title: 'Pre-release', items: [
+    'Trees from links: epics inside epics up to 10 levels; dragging a row moves the link; new "Tree from links" template.',
+    'Dropping a row on a sibling places it beside that sibling.',
+    'Work item type icons in the tree.',
+    'Opening work items from the tree works in every context.',
+    'Grouping by date, more roll-up columns, formula checks and column references.',
+    'Licensing and admin settings: choose who may use Canopy and create structures.',
+    'Onboarding: quick tour and in-app help.',
+  ] },
+  { date: '2026-12-11', title: 'Pre-release', items: [
+    'Dark theme following Jira.',
+    'New tree-first interface and the Canopy icon.',
+    'Copy values to Jira, with 7-day revert.',
+    'Inline editing of summaries, text and number fields.',
+    'Trees rebuild automatically when work items change.',
+    'Dashboard gadget and Confluence macro.',
+    'Board rule; hide rows added by rules.',
+    'Project page tab; sharing with project roles.',
+    'Create work items from rows; undo.',
+    'Time in status columns; sort and group by formula; named views.',
+    'Change parent or a grouped field by dragging.',
+    'Import from Excel and CSV; export to Excel and CSV; personal and quick filters.',
+    'Linked work items in trees; preview of rule changes.',
+    'Columns with totals and formulas; sharing, limits and permissions.',
+  ] },
+];
+---
+
+<Base title="Changelog" description="What changed in Canopy, newest first.">
+  <article class="page">
+    <h1>Changelog</h1>
+    <p class="lead">What's new in Canopy, newest first.</p>
+    {entries.map((e) => (
+      <section>
+        <h2 id={e.date}>{e.title} <span class="muted" style="font-weight:400;font-size:1rem">· {e.date}</span></h2>
+        <ul>{e.items.map((i) => <li>{i}</li>)}</ul>
+      </section>
+    ))}
+  </article>
+</Base>
