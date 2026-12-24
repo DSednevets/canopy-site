@@ -14,7 +14,7 @@ export const SITE = {
 export const VENDOR = {
   legalName: 'TODO: vendor legal name',
   address: 'TODO: vendor address',
-  supportEmail: 'TODO: support email',
+  supportEmail: 'support@canopy-trees.com',
   // Promised first-response time, shown on /support and in the listing.
   responseTime: '1 business day',
   supportHours: 'Monday–Friday, 9:00–18:00 Georgia time (UTC+4)',
