@@ -5,11 +5,12 @@ import { VENDOR, SITE, u } from '../config';
 const scopes = [
   ['read:jira-work', 'Read work items, fields, links and JQL results to build trees and compute columns.'],
   ['write:jira-work', 'Make the changes users ask for: change a parent or a field, edit a cell, create a child work item, copy values to a field, move a link.'],
-  ['read:jira-user', 'Show assignees and resolve people for sharing settings.'],
+  ['read:jira-user', 'Show the names of assignees and of people in sharing settings.'],
   ['read:project:jira', 'List projects for templates and settings.'],
   ['read:board-scope:jira-software', 'Read boards for the "From a board" template and rule.'],
   ['read:board-scope.admin:jira-software', 'Read a board\'s filter so a tree follows later changes to the board.'],
   ['storage:app', 'Keep structure definitions, generated trees and settings in Forge storage.'],
+  ['report:personal-data', 'Report the account IDs Canopy stores to Atlassian, and learn which accounts were closed so their data can be erased.'],
 ];
 ---
 
@@ -41,15 +42,15 @@ const scopes = [
         <thead><tr><th>Stored</th><th>Read live, not saved</th></tr></thead>
         <tbody>
           <tr>
-            <td>Structure definitions: rules (including JQL), columns, formulas, views, folders, owner, and sharing settings with the names of people and groups.</td>
+            <td>Structure definitions: rules (including JQL), columns, formulas, views, folders, the owner's account ID, and sharing settings (account IDs of people, names of groups and project roles).</td>
             <td>Summaries, descriptions and comments shown in the grid.</td>
           </tr>
           <tr>
-            <td>The latest generated tree: work item and project IDs, the tree's shape, numbers and dates used by columns, status, type and priority names, and group names (a person's name if you group by assignee).</td>
-            <td>Other field values shown in the grid, with the viewer's permissions.</td>
+            <td>The latest generated tree: work item and project IDs, the tree's shape, numbers and dates used by columns, status, type and priority names, and group names (an account ID if you group by a person).</td>
+            <td>Names of people, and other field values shown in the grid.</td>
           </tr>
           <tr>
-            <td>Per-person favourites and filters; app settings; records of changes made to Jira (last 200 per structure) and of copy runs, including the values written.</td>
+            <td>Per-person favourites and filters; app settings; data of "Copy values to Jira" runs for 7 days, including the values before and after.</td>
             <td></td>
           </tr>
         </tbody>
@@ -71,14 +72,19 @@ const scopes = [
 
     <h2 id="access-control">Access control</h2>
     <ul>
-      <li>Jira permissions always apply. People see only the work items Jira lets them see; restricted items appear as placeholders and are left out of totals. Group names in a shared tree are visible to everyone who can view it.</li>
+      <li>Jira permissions always apply. People see only the work items Jira lets them see; items they cannot see are left out of the tree and of totals. If such an item has children they can see, it appears as an empty placeholder. A group is shown only to people who can see something in it. Folder names, written by the structure's editors, are visible to everyone who can view the structure.</li>
       <li>Changes to Jira are made as the person who asks for them, with their permissions, so they also appear under that person's name in the work item's history in Jira.</li>
-      <li>Dragging and editing in place change Jira only when <strong>Jira changes</strong> is on for the structure. It is off by default, except in structures made from the <em>Tree from links</em> template. Adding work items and <em>Copy values to Jira</em> need Edit access and do not depend on this setting.</li>
+      <li>Canopy changes Jira only when <strong>Jira changes</strong> is on for the structure. This covers dragging, editing in place, creating work items and <em>Copy values to Jira</em>, and it is checked on the server for every change. It is off by default; the <em>Tree from links</em> template offers it switched on, and you can untick it before creating the structure. Reverting an earlier copy works even when the setting is off.</li>
       <li>Admins choose which groups may use Canopy and create structures. Structures are shared with people, groups or project roles at four levels, from View to Full control.</li>
     </ul>
 
     <h2 id="deletion">Deletion</h2>
-    <p>Deleting a structure deletes its definition and tree. Change records, copy runs and saved filters stay in Forge storage until Canopy is uninstalled. Atlassian then keeps the storage for <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">28 days</a> and deletes it. Uninstalling never deletes Jira work items.</p>
+    <ul>
+      <li>A deleted structure disappears at once. Its tree, copy data, and people's saved filters and favourites for it are then deleted in the background.</li>
+      <li>Data of <em>Copy values to Jira</em> runs is deleted by a daily job once it is older than 7 days.</li>
+      <li>When Atlassian reports that an account was closed, Canopy erases that person's stored data.</li>
+      <li>After Canopy is uninstalled, Atlassian keeps its storage for <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">28 days</a> and then deletes it. Uninstalling never deletes Jira work items.</li>
+    </ul>
 
     <h2 id="report">Report a vulnerability</h2>
     <p>Email <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a> with "Security" in the subject. We acknowledge reports within {VENDOR.responseTime}.</p>

@@ -14,7 +14,7 @@ Removing or hiding a row never deletes the Jira work item.
 
 ## Add rows
 
-**+ Add** adds existing work items by keys or JQL, a folder, or a new Jira work item.
+**+ Add** adds existing work items by keys or JQL, a folder, or a new Jira work item. Creating work items needs [**Jira changes**](../changing-jira/) to be on.
 
 ## Undo
 

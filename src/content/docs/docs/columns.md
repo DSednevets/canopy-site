@@ -10,7 +10,7 @@ Click **+** at the right of the column headers to add a column:
 - **Jira fields** — any field. Number fields can show **Σ**: the item plus everything under it.
 - **Custom formula** — your own value. See the [formula reference](../formulas/).
 
-Hover a column header to move it (**‹ ›**), remove it (**×**) or resize it (drag its edge).
+Hover a column header to move it (**‹ ›**), remove it (**×**) or resize it (drag its edge). Click its name for settings; you can also remove the column there.
 
 Save a set of columns as a named view — see [Views, search and filters](../views-and-filters/).
 

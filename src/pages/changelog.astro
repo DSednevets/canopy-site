@@ -3,6 +3,15 @@ import Base from '../layouts/Base.astro';
 
 // Newest first. Pre-release builds tested on the development site.
 const entries = [
+  { date: '2026-12-24', title: 'Pre-release', items: [
+    'Names of people are no longer stored: Canopy keeps account IDs and reads names from Jira. Data of closed Atlassian accounts is erased.',
+    'Deleting a structure deletes everything stored for it. Data of copied values is deleted after 7 days.',
+    'The Jira changes setting now also covers creating work items and copying values. The "Tree from links" template lets you leave it off.',
+    'Groups and row counts show only what each viewer may see.',
+    'Columns can be removed from their settings; long column names no longer hide the buttons.',
+    'Cells refresh with the tree. Copying values includes rows with nothing underneath and offers only fields you can edit.',
+    'Fixes for the light theme and for import.',
+  ] },
   { date: '2026-12-12', title: 'Pre-release', items: [
     'Trees from links: epics inside epics up to 10 levels; dragging a row moves the link; new "Tree from links" template.',
     'Dropping a row on a sibling places it beside that sibling.',

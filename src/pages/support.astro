@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { VENDOR, SITE, u } from '../config';
 
 const faq = [
-  ['Does Canopy change or delete my Jira work items?', 'Only when you ask it to: dragging to a new parent or group, editing a cell, adding a child, or copying values to Jira. Each change is made as you, with your Jira permissions, and appears in the work item history in Jira. Removing or hiding a row never deletes the work item.'],
+  ['Does Canopy change or delete my Jira work items?', 'Only when Jira changes is on for a structure and you ask it to: dragging to a new parent or group, editing a cell, adding a child, or copying values to Jira. Each change is made as you, with your Jira permissions, and appears in the work item history in Jira. Removing or hiding a row never deletes the work item.'],
   ['Why does a colleague see a different total?', 'Totals count only the work items each person can see in Jira, so people with different permissions may see different totals on the same row.'],
   ['Can I build trees deeper than epics on Jira Standard?', 'Yes. Use a link type as the parent relation and start from the Tree from links template. Canopy follows links up to 10 levels down.'],
   ['How big can a structure be?', 'Up to 5,000 rows. If a rule would add more, it is cut at the limit and a notice names the rule.'],

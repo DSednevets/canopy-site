@@ -14,19 +14,19 @@ import { VENDOR, LEGAL, u } from '../../config';
     <ul>
       <li>Canopy runs entirely on Atlassian Forge, Atlassian's cloud platform for apps. It has no servers of its own and declares no external network access.</li>
       <li>It stores what it needs to show your structures. Trees hold work item IDs and the values your columns, rules and groups use. Summaries, descriptions and comments shown in the grid are read live from Jira.</li>
-      <li>Some stored data identifies people: Atlassian account IDs, and names in sharing settings and in trees grouped by a person field.</li>
+      <li>The personal data it stores about Jira users is their Atlassian account IDs. Their names are not stored: Canopy reads them from Jira when it shows them.</li>
       <li>We do not sell, share or use your data for advertising or analytics. We cannot open your structures; we can see limited technical logs.</li>
     </ul>
 
     <h2 id="stored">What Canopy stores</h2>
     <p>Canopy stores the following in Forge storage, which Atlassian hosts for your site:</p>
     <ol>
-      <li><strong>Structure definitions</strong> — names, descriptions, rules (including JQL queries), columns and formulas, views, folders and their labels, manual arrangement, sharing settings (IDs and display names of the people, groups and project roles) and the owner's Atlassian account ID.</li>
-      <li><strong>Generated trees</strong> — for each structure, the latest tree: work item and project IDs, the tree's shape, and values needed for totals and formulas (numbers and dates from the fields your columns use; status category, status, work type and priority names; creation date). When a rule groups work items by a field, the tree also stores the name of each group, which is that field's value: for example a status, a label or, when you group by assignee, a person's name. Kept compressed and replaced when the tree changes.</li>
+      <li><strong>Structure definitions</strong> — names, descriptions, rules (including JQL queries), columns and formulas, views, folders and their labels, manual arrangement, sharing settings (account IDs of people; IDs and names of groups and project roles) and the owner's Atlassian account ID.</li>
+      <li><strong>Generated trees</strong> — for each structure, the latest tree: work item and project IDs, the tree's shape, and values needed for totals and formulas (numbers and dates from the fields your columns use; status category, status, work type and priority names; creation date). When a rule groups work items by a field, the tree also stores the name of each group, which is that field's value: for example a status or a label. When you group by a person field, such as assignee, it stores the person's Atlassian account ID, not their name. Kept compressed and replaced when the tree changes.</li>
       <li><strong>Per-person settings</strong> — favourite structures and personal filters, linked to an Atlassian account ID.</li>
-      <li><strong>Change records</strong> — when someone changes a parent, drags a work item to another group or edits a cell: their account ID, the time, the work item, the field and the new value (for a parent or group change, also the old value). The value can be text, such as a new summary. The last 200 records per structure are kept.</li>
-      <li><strong>Copy runs</strong> — for each "Copy values to Jira" run: who started it, when, the field, the work item IDs, and the values before and after. A run can be reverted for 7 days; its data stays in storage after that.</li>
+      <li><strong>Copy runs</strong> — for each "Copy values to Jira" run: who started it, when, the field, the work item IDs, and the values before and after. A run can be reverted for 7 days; then its data is deleted (see <a href="#retention">Retention and deletion</a>).</li>
       <li><strong>App settings</strong> — IDs and names of the groups allowed to use Canopy or create structures, chosen by a Jira admin, and whether the licence is active.</li>
+      <li><strong>Records for Atlassian's privacy process</strong> — the list of account IDs Canopy stores, with the dates they were recorded and reported, and, for people whose Atlassian account was closed, a salted hash of the account ID, so that Canopy does not store the ID again.</li>
     </ol>
     <p>Your browser may also keep a few display preferences (for example, panel collapsed, column widths, last view) in its local storage.</p>
 
@@ -47,7 +47,12 @@ import { VENDOR, LEGAL, u } from '../../config';
     <p>Data stays in Atlassian's cloud for your site and follows Atlassian's data residency and security practices for Forge. More detail is on the <a href={u('security/')}>Security page</a>.</p>
 
     <h2 id="retention">Retention and deletion</h2>
-    <p>Data is kept while Canopy is installed. Deleting a structure deletes its definition and its tree. Its change records, copy runs and people's saved filters for it stay in Forge storage until the app is uninstalled.</p>
+    <ul>
+      <li><strong>Structures</strong> are kept until someone with full control deletes them. A deleted structure disappears at once; its tree, its copy runs, and people's saved filters and favourites for it are then deleted in the background. If that is interrupted, a daily job finishes it.</li>
+      <li><strong>Copy runs</strong> are deleted by the daily job once they are older than 7 days.</li>
+      <li><strong>Everything else</strong> is kept while Canopy is installed.</li>
+    </ul>
+    <p>Canopy regularly reports the account IDs it stores to Atlassian, by default every 7 days, as Atlassian requires of apps that keep personal data. When Atlassian answers that an account has been closed, Canopy erases that person's account ID from sharing settings, trees and copy runs, and deletes their favourites and filters. If they owned a structure, it stays without an owner and Jira admins manage it.</p>
     <p>After the app is uninstalled, Atlassian keeps its Forge storage for <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">28 days</a> and then deletes it.</p>
 
     <h2 id="website">This website</h2>
