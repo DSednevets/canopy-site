@@ -171,7 +171,8 @@ details.faq p { margin: .6em 0 0; }
 .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 48px 0; border-top: 1px solid var(--bd); scroll-margin-top: 80px; }
 .feat:first-of-type { border-top: 0; }
 .feat ul { padding-left: 1.2em; margin: 0; }
-.shot { aspect-ratio: 580 / 330; border: 1px dashed var(--bd); border-radius: var(--r); background: var(--bg2); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--mu); font-size: 15px; padding: 16px; }
+.shot { display: block; align-self: start; border: 1px solid var(--bd); border-radius: var(--r); overflow: hidden; background: #1f2326; line-height: 0; }
+.shot img { display: block; width: 100%; height: auto; }
 @media (max-width: 820px) { .feat { grid-template-columns: 1fr; gap: 20px; } }
 
 /* Footer */

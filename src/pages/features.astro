@@ -4,56 +4,56 @@ import { SITE, u } from '../config';
 
 const sections = [
   {
-    id: 'trees-and-rules', title: 'Trees and rules', shot: 'Automation panel with rules',
+    id: 'trees-and-rules', title: 'Trees and rules', shot: 'Canopy in Jira with the Automation panel open: rule 1 adds epics by JQL, rule 2 shows their children, with buttons to add more rules',
     text: 'Rules build each tree and rebuild it about a minute after Jira changes. Edit a rule and preview the difference before you apply it.',
     items: ['Add work items by JQL or from a board', 'Show children and linked items, up to 10 levels of links', 'Keep only matching items, group by any field or formula, sort', 'Pause automatic updates while you reorganise'],
     doc: 'docs/automation-rules/',
   },
   {
-    id: 'columns', title: 'Columns, totals and formulas', shot: 'Formula column and column settings',
+    id: 'columns', title: 'Columns, totals and formulas', shot: 'Column settings for a Progress column: the formula, shown as a percentage with a bar',
     text: 'Ready-made columns answer the usual questions; a formula language of 69 functions answers the rest. A formula error shows in its cell and never breaks the tree.',
     items: ['Progress, Σ Story points, Σ Remaining estimate, Open children, Time in status', 'Days overdue, Age, Time-tracking progress, Σ Time logged', 'Any Jira field, with Σ totals for numbers', 'Totals over sub-items: SUM, COUNT, AVG, MIN, MAX, JOIN'],
     doc: 'docs/formulas/',
   },
   {
-    id: 'change-jira', title: 'Drag to change Jira', shot: 'Dragging a work item and the "Changed in Jira" message',
+    id: 'change-jira', title: 'Drag to change Jira', shot: 'After dragging a story to another epic, Canopy shows "Changed in Jira: STS-24 parent STS-1 to STS-2" and an Undo button',
     text: 'When Jira changes is on for a structure, the tree becomes a place to reorganise work. Every change is made as you, with your permissions, and appears in the work item history in Jira.',
     items: ['Drag onto a work item to change its parent', 'Drag onto a group to change that field, such as status', 'Edit summaries, text and numbers in place (F2)', 'Add child work items; turn folders into Jira work items', 'Undo with Ctrl+Z'],
     doc: 'docs/changing-jira/',
   },
   {
-    id: 'copy-to-jira', title: 'Copy values to Jira', shot: 'Copy values to Jira dialog',
+    id: 'copy-to-jira', title: 'Copy values to Jira', shot: 'Copy values to Jira dialog with a list of columns, a list of Jira fields and the Copy button',
     text: 'Write a column — for example, a formula — into a Jira field for the work items you can see. You can revert a run within 7 days.',
     items: [], doc: 'docs/changing-jira/#copy-values-to-jira',
   },
   {
-    id: 'views-and-filters', title: 'Views and filters', shot: 'View tabs and the Filter panel',
+    id: 'views-and-filters', title: 'Views and filters', shot: 'View tabs Default and Release, and the Filter panel with the quick filter Not done applied',
     text: 'Save sets of columns as named views for different audiences. Search and filter for yourself without changing the structure for others.',
     items: ['Named views as tabs', 'Search by key or text; parents stay for context', 'Personal JQL filters and shared quick filters'],
     doc: 'docs/views-and-filters/',
   },
   {
-    id: 'deep-trees', title: 'Epics inside epics on Jira Standard', shot: 'Deep tree built from links',
+    id: 'deep-trees', title: 'Epics inside epics on Jira Standard', shot: 'A tree of epics inside epics, eight levels deep, built from issue links',
     text: 'Use a link type as the parent relation and Canopy builds trees deeper than Jira Standard allows. Dragging a row moves the link.',
     items: [], doc: 'docs/deep-trees/',
   },
   {
-    id: 'dashboards-confluence', title: 'Dashboard gadget and Confluence macro', shot: 'Canopy gadget on a Jira dashboard',
+    id: 'dashboards-confluence', title: 'Dashboard gadget and Confluence macro', shot: 'Canopy gadget on a Jira dashboard showing a tree with status, progress and open children',
     text: 'Put a structure on a Jira dashboard or a Confluence page, with a chosen view. Viewers still see only what Jira lets them see.',
     items: [], doc: 'docs/dashboards-and-confluence/',
   },
   {
-    id: 'import-export', title: 'Excel import and export', shot: 'Import from Excel or CSV',
+    id: 'import-export', title: 'Excel import and export', shot: 'New structure dialog with templates and the Import from Excel or CSV link',
     text: 'Export a tree to Excel or CSV, as shown or fully expanded. Import a hierarchy from a spreadsheet — including Excel exports from other tree tools for Jira.',
     items: [], doc: 'docs/import-export/',
   },
   {
-    id: 'sharing', title: 'Sharing and permissions', shot: 'Settings & sharing dialog',
+    id: 'sharing', title: 'Sharing and permissions', shot: 'Settings and sharing dialog: projects, limits, Jira changes, quick filters and a group with View access',
     text: 'Share structures with people, groups and project roles at four levels, from View to Full control. Jira permissions always apply; restricted items are hidden and left out of totals.',
     items: [], doc: 'docs/sharing/',
   },
   {
-    id: 'dark-mode', title: 'Dark mode', shot: 'Canopy in the Jira dark theme',
+    id: 'dark-mode', title: 'Dark mode', shot: 'Canopy tree of two epics in the Jira dark theme, with status, progress and open children columns',
     text: 'Canopy follows your Jira light or dark theme.',
     items: [], doc: 'docs/screen/',
   },
@@ -80,7 +80,9 @@ const sections = [
           {s.items.length > 0 && <ul>{s.items.map((i) => <li>{i}</li>)}</ul>}
           <p style="margin-top:12px"><a href={u(s.doc)}>Read in the docs →</a></p>
         </div>
-        <div class="shot" role="img" aria-label={`Screenshot: ${s.shot}`}>Screenshot: {s.shot}</div>
+        <a class="shot" href={u(`screenshots/${s.id}.webp`)} title="Open full size">
+          <img src={u(`screenshots/${s.id}.webp`)} alt={s.shot} width="1518" height="864" loading="lazy" decoding="async" />
+        </a>
       </section>
     ))}
   </div>
