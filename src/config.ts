@@ -12,8 +12,8 @@ export const SITE = {
 };
 
 export const VENDOR = {
-  legalName: 'Dmytro Sednivets',
-  address: '5B Lech and Maria Kaczynski St, Batumi, Ajaria 6000, Georgia',
+  // Public name of the vendor. Personal details are not published here.
+  publicName: 'Canopy',
   supportEmail: 'support@canopy-trees.com',
   // Promised first-response time, shown on /support and in the listing.
   responseTime: '1 business day',
