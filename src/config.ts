@@ -12,8 +12,8 @@ export const SITE = {
 };
 
 export const VENDOR = {
-  legalName: 'TODO: vendor legal name',
-  address: 'TODO: vendor address',
+  legalName: 'Dmytro Sednivets',
+  address: '5B Lech and Maria Kaczynski St, Batumi, Ajaria 6000, Georgia',
   supportEmail: 'support@canopy-trees.com',
   // Promised first-response time, shown on /support and in the listing.
   responseTime: '1 business day',
@@ -21,7 +21,7 @@ export const VENDOR = {
 };
 
 export const LEGAL = {
-  privacyEffective: 'TODO: effective date',
+  privacyEffective: '24 December 2026',
   eulaStandard: true, // listing uses the Atlassian Marketplace standard EULA
 };
 
