@@ -3,7 +3,7 @@ title: Changing Jira from Canopy
 description: Drag to re-parent, edit fields inline and copy formula values into Jira fields.
 ---
 
-These actions work when **Settings › Jira changes** is on for the structure.
+Dragging and editing in place work when **Settings › Jira changes** is on for the structure. It is on from the start in structures made from the *Tree from links* template. Adding work items and copying values need only *Edit rows* access.
 
 ## Drag and drop
 
@@ -21,4 +21,4 @@ Click a cell of the selected row (or press **F2**) to edit the summary or a text
 
 ## Who makes the change
 
-Every change is made as you, with your Jira permissions, checked against Jira's rules, and logged.
+Every change is made as you, with your Jira permissions, and checked against Jira's rules. It appears under your name in the work item's history in Jira.

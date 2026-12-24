@@ -16,7 +16,7 @@ const scopes = [
 <Base title="Security" description="Where Canopy stores data, what it stores, the Jira permissions it requests and why, and how data is deleted.">
   <article class="page">
     <h1>Security</h1>
-    <p class="lead">Canopy runs entirely on Atlassian Forge. It has no servers of its own, declares no external network access and sends no data outside Atlassian.</p>
+    <p class="lead">Canopy runs entirely on Atlassian Forge. It has no servers of its own and declares no external network access.</p>
 
     <ul class="toc">
       <li><a href="#where">Where data lives</a></li>
@@ -32,25 +32,25 @@ const scopes = [
       <li>Canopy's code runs on Atlassian Forge, inside Atlassian's cloud.</li>
       <li>Its data is kept in Forge storage hosted by Atlassian for your site and follows Atlassian's data residency and security practices for Forge.</li>
       <li>Apps like this qualify for Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/runs-on-atlassian/">Runs on Atlassian</a> programme, shown as a badge on the Marketplace listing.</li>
-      <li>We, the vendor, have no access to your site's data.</li>
+      <li>We, the vendor, cannot open your structures or your Jira data. We can see technical logs (IDs, row counts, timings and error messages), and your admin can <a href="https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/">turn that off</a>.</li>
     </ul>
 
     <h2 id="what">What is stored</h2>
     <div class="table-wrap">
       <table class="t">
-        <thead><tr><th>Stored</th><th>Not stored</th></tr></thead>
+        <thead><tr><th>Stored</th><th>Read live, not saved</th></tr></thead>
         <tbody>
           <tr>
-            <td>Structure definitions: rules (including JQL), columns, formulas, views, folders, sharing settings, owner.</td>
-            <td>Work item summaries, descriptions and comments.</td>
+            <td>Structure definitions: rules (including JQL), columns, formulas, views, folders, owner, and sharing settings with the names of people and groups.</td>
+            <td>Summaries, descriptions and comments shown in the grid.</td>
           </tr>
           <tr>
-            <td>The latest generated tree: work item and project IDs, the tree's shape, and numbers and dates used by columns.</td>
-            <td>Field values shown in the grid; they are read live from Jira with the viewer's permissions.</td>
+            <td>The latest generated tree: work item and project IDs, the tree's shape, numbers and dates used by columns, status, type and priority names, and group names (a person's name if you group by assignee).</td>
+            <td>Other field values shown in the grid, with the viewer's permissions.</td>
           </tr>
           <tr>
-            <td>Per-person favourites and filters; app settings; a change log (last 200 entries per structure).</td>
-            <td>Anything outside your Atlassian site.</td>
+            <td>Per-person favourites and filters; app settings; records of changes made to Jira (last 200 per structure) and of copy runs, including the values written.</td>
+            <td></td>
           </tr>
         </tbody>
       </table>
@@ -71,14 +71,14 @@ const scopes = [
 
     <h2 id="access-control">Access control</h2>
     <ul>
-      <li>Jira permissions always apply. People see only the work items Jira lets them see; restricted items appear as placeholders and are left out of totals.</li>
-      <li>Changes to Jira are made as the person who asks for them, with their permissions, and logged.</li>
-      <li>Changing Jira from a tree is off until a structure owner turns on <strong>Jira changes</strong>.</li>
+      <li>Jira permissions always apply. People see only the work items Jira lets them see; restricted items appear as placeholders and are left out of totals. Group names in a shared tree are visible to everyone who can view it.</li>
+      <li>Changes to Jira are made as the person who asks for them, with their permissions, so they also appear under that person's name in the work item's history in Jira.</li>
+      <li>Dragging and editing in place change Jira only when <strong>Jira changes</strong> is on for the structure. It is off by default, except in structures made from the <em>Tree from links</em> template. Adding work items and <em>Copy values to Jira</em> need Edit access and do not depend on this setting.</li>
       <li>Admins choose which groups may use Canopy and create structures. Structures are shared with people, groups or project roles at four levels, from View to Full control.</li>
     </ul>
 
     <h2 id="deletion">Deletion</h2>
-    <p>Deleting a structure deletes its definition, tree and change log. When Canopy is uninstalled, Atlassian deletes its Forge storage for your site according to the Forge data retention policy. Uninstalling never deletes Jira work items.</p>
+    <p>Deleting a structure deletes its definition and tree. Change records, copy runs and saved filters stay in Forge storage until Canopy is uninstalled. Atlassian then keeps the storage for <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">28 days</a> and deletes it. Uninstalling never deletes Jira work items.</p>
 
     <h2 id="report">Report a vulnerability</h2>
     <p>Email <a href={`mailto:${VENDOR.supportEmail}`}>{VENDOR.supportEmail}</a> with "Security" in the subject. We acknowledge reports within {VENDOR.responseTime}.</p>

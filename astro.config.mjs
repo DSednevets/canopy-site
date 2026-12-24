@@ -19,6 +19,7 @@ export default defineConfig({
       customCss: ['./src/styles/docs.css'],
       components: { SocialIcons: './src/components/DocsNav.astro' },
       lastUpdated: false,
+      disable404Route: true, // src/pages/404.astro is ours
       pagination: true,
       sidebar: [
         { label: 'Start here', items: ['docs', 'docs/screen'] },

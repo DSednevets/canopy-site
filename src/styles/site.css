@@ -147,6 +147,18 @@ main { min-height: 60vh; }
 table.t { border-collapse: collapse; width: 100%; font-size: 16px; }
 table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--bd); }
 table.t th { font-size: 14px; color: var(--mu); font-weight: 600; background: var(--bg2); }
+table.cmp { font-size: 15px; }
+table.cmp th[scope='row'] { width: 20%; }
+.page.wide { max-width: 1040px; }
+.src { font-size: 13px; white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp, .cmp tbody, .cmp tr, .cmp th[scope='row'], .cmp td { display: block; width: auto !important; }
+  .cmp tr { border: 1px solid var(--bd); border-radius: 8px; margin-bottom: 14px; overflow: hidden; }
+  .cmp td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--mu); }
+  .cmp tr > :last-child { border-bottom: 0; }
+}
 .note { background: var(--bg2); border-left: 4px solid var(--g); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 1.5em 0; }
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; padding: 0; list-style: none; }
 .toc a { display: inline-block; padding: 6px 12px; border: 1px solid var(--bd); border-radius: 999px; text-decoration: none; font-size: 15px; color: var(--tx); }

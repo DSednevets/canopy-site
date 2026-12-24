@@ -24,7 +24,7 @@ const templates = [
           <a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free on Atlassian Marketplace</a>
           <a class="btn" href={u('docs/')}>Get started in 5 minutes</a>
         </div>
-        <p class="hero-note">Runs entirely on Atlassian Forge. Your data never leaves Atlassian.</p>
+        <p class="hero-note">Runs entirely on Atlassian Forge. No external servers.</p>
       </div>
       <TreeDemo />
     </div>
@@ -49,7 +49,7 @@ const templates = [
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M12 2v20" /></svg></div>
           <h3>Reorganise Jira without leaving the tree</h3>
-          <p>Change a parent or a status by dragging, edit in place, add child work items, and copy computed values back to Jira — with undo, revert and a change log.</p>
+          <p>Change a parent or a status by dragging, edit in place, add child work items, and copy computed values back to Jira — with undo for moves and revert for copied values.</p>
         </div>
       </div>
     </div>
@@ -89,7 +89,7 @@ const templates = [
         <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
         <div>
           <h2>Runs on Atlassian</h2>
-          <p>Canopy runs entirely on Atlassian Forge, with no servers of its own and no external network access. Work item text is read live and never stored. Everyone sees only what Jira lets them see.</p>
+          <p>Canopy runs entirely on Atlassian Forge, with no servers of its own and no external network access. Summaries, descriptions and comments in the grid are read live from Jira. Everyone sees only what Jira lets them see.</p>
         </div>
         <a class="btn" href={u('security/')}>Security details</a>
       </div>

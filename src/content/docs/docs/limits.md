@@ -9,6 +9,6 @@ description: Row limits, update timing and theme behaviour in Canopy.
 | Linked items | Up to 10 levels deep. |
 | Update delay | Trees rebuild about a minute after work items change in Jira, unless updates are paused. |
 | Revert of "Copy values to Jira" | Within 7 days. |
-| Change log | The last 200 entries per structure. |
+| Copy values to Jira | Up to 5,000 work items in one run. |
 
 The display follows your Jira light or dark theme.

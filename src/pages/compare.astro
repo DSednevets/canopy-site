@@ -1,29 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, u } from '../config';
+
+// Every competitor fact below must link to a public page. Re-check all links when CHECKED is older than about six months.
+const CHECKED = '24 December 2026';
+const S = {
+  features: 'https://help.tempo.io/structure/latest/feature-comparison-data-center-and-cloud',
+  limit: 'https://help.tempo.io/structure/latest/migration-notes',
+  levels: 'https://help.tempo.io/structure/latest/generator-scope',
+  listing: 'https://marketplace.atlassian.com/apps/34717/structure-by-tempo-jira-portfolio-management-ppm?hosting=cloud&tab=privacy-and-security',
+  residency: 'https://help.tempo.io/structure/latest/data-residency',
+  gadgets: 'https://help.tempo.io/structure/latest/structure-gadgets',
+  excel: 'https://help.tempo.io/structure/latest/exporting-to-excel',
+  price: 'https://www.tempo.io/pricing/project-portfolio-management-software-ppm',
+  api: 'https://apidocs.structure.app/api',
+  jiraLevels: 'https://support.atlassian.com/jira-software-cloud/docs/configure-custom-hierarchy-levels-in-advanced-roadmaps/',
+  jiraRollup: 'https://support.atlassian.com/jira-software-cloud/docs/planning-tools-in-advanced-roadmaps',
+  jiraLimit: 'https://support.atlassian.com/jira-software-cloud/docs/limits-on-plan-size-in-advanced-roadmaps',
+};
+type Cell = { t: string; src?: string; doc?: string };
+const rows: [string, Cell, Cell, Cell][] = [
+  ['Jira plan needed', { t: 'Jira Standard is enough' }, { t: 'Works with Jira Cloud', src: S.listing }, { t: 'Jira Premium or Enterprise', src: S.jiraLevels }],
+  ['Levels above epics', { t: 'Yes, from a link type, up to 10 levels of links', doc: 'docs/deep-trees/' }, { t: 'Yes, from links; up to 20 levels', src: S.levels }, { t: 'Yes, as custom hierarchy levels set by an admin', src: S.jiraLevels }],
+  ['Trees built by rules', { t: 'JQL, boards, children, links; filter, group and sort', doc: 'docs/automation-rules/' }, { t: 'JQL, boards, children, links; filter, group and sort', src: S.features }, { t: 'Plans load work from the sources you choose', src: S.jiraLimit }],
+  ['Changing a rule-built tree by hand', { t: 'Hide single rows; add folders and rows next to the rules', doc: 'docs/working-with-rows/' }, { t: 'Manual adjustments are listed as unavailable on Cloud', src: S.features }, { t: '–' }],
+  ['Roll-up totals', { t: 'Sum, count, average, minimum and maximum', doc: 'docs/columns/' }, { t: 'Aggregate and progress columns', src: S.features }, { t: 'Dates, estimates, releases, sprints and teams', src: S.jiraRollup }],
+  ['Formulas', { t: 'Yes, 69 functions; also for grouping and sorting', doc: 'docs/formulas/' }, { t: 'Yes, in columns and rules', src: S.features }, { t: '–' }],
+  ['Editing Jira from the tree', { t: 'Drag, edit in place, add child items', doc: 'docs/changing-jira/' }, { t: 'Edit in place, bulk edit, create items', src: S.features }, { t: 'Edit in the plan, then save the changes to Jira', src: S.jiraRollup }],
+  ['Copying a calculated value to a field', { t: 'Yes, can be reverted within 7 days', doc: 'docs/changing-jira/#copy-values-to-jira' }, { t: 'Yes, as Copy to Jira', src: S.features }, { t: '–' }],
+  ['Items in one tree', { t: 'Up to 5,000 rows', doc: 'docs/limits/' }, { t: '30,000 work items; can be raised by Tempo Support', src: S.limit }, { t: 'Up to 10,000 work items in a plan', src: S.jiraLimit }],
+  ['Export', { t: 'Excel (XLSX) and CSV', doc: 'docs/import-export/' }, { t: 'Excel (XLS and XLSX)', src: S.excel }, { t: '–' }],
+  ['Dashboards and Confluence', { t: 'Jira gadget and Confluence macro', doc: 'docs/dashboards-and-confluence/' }, { t: 'Jira gadget and Confluence macro', src: S.gadgets }, { t: '–' }],
+  ['Where app data is kept', { t: 'Atlassian Forge storage; no servers of our own', doc: 'security/' }, { t: 'Outside Atlassian, on AWS in the US or Germany', src: S.listing }, { t: 'In Jira' }],
+  ['Price', { t: 'Per Jira user, billed by Atlassian', doc: 'pricing/' }, { t: 'Per Jira user; Standard and Advanced editions', src: S.price }, { t: 'Included in Jira Premium and Enterprise' }],
+];
+// '–' = not compared. Never use it to imply that a product lacks something.
+const cells = ['Canopy', 'Structure by Tempo (Cloud)', 'Plans in Jira'];
 ---
 
-<Base title="Compare" description="How Canopy compares with Jira's built-in hierarchy and with other tree apps for Jira Cloud.">
-  <article class="page">
-    <h1>Compare</h1>
-    <p class="lead">A side-by-side comparison with Structure by Tempo and Jira's built-in plans is being checked line by line against public sources. Until then, here is what Canopy adds to Jira Standard.</p>
+<Base title="Compare" description="Canopy, Structure by Tempo and Plans in Jira side by side: hierarchy levels, rules, totals, limits and where data is kept, with sources.">
+  <article class="page wide">
+    <h1>Canopy, Structure and Plans in Jira</h1>
+    <p class="lead">What each one does on Jira Cloud, taken from public documentation. Follow the links to check any line.</p>
+    <p class="meta">Checked on {CHECKED}. Products change; if you find something out of date, <a href={u('support/')}>tell us</a>.</p>
 
     <div class="table-wrap">
-      <table class="t">
-        <thead><tr><th>Need</th><th>Jira Standard on its own</th><th>With Canopy</th></tr></thead>
+      <table class="t cmp">
+        <caption class="sr">Comparison of Canopy, Structure by Tempo on Cloud and Plans in Jira</caption>
+        <thead><tr><th scope="col">Topic</th>{cells.map((c) => <th scope="col">{c}</th>)}</tr></thead>
         <tbody>
-          <tr><td>Levels above stories</td><td>One (the epic)</td><td>Epics inside epics from a link type, up to 10 levels</td></tr>
-          <tr><td>One tree across projects</td><td>—</td><td>Rules add work by JQL or board, from any projects you choose</td></tr>
-          <tr><td>Roll-up totals</td><td>—</td><td>Σ columns and formulas over everything under an item</td></tr>
-          <tr><td>Reorganise by dragging</td><td>—</td><td>Change parent, status or another grouped field by dragging</td></tr>
-          <tr><td>Where data is kept</td><td>Atlassian cloud</td><td>Atlassian cloud too — Canopy runs on Forge with no external servers</td></tr>
+          {rows.map(([topic, ...cs]) => (
+            <tr>
+              <th scope="row">{topic}</th>
+              {cs.map((c, i) => (
+                <td data-label={cells[i]}>
+                  {c.t}
+                  {c.src && <> <a class="src" href={c.src} aria-label={`Source: ${topic}, ${cells[i]}`}>Source</a></>}
+                  {c.doc && <> <a class="src" href={u(c.doc)} aria-label={`Details: ${topic}, Canopy`}>Details</a></>}
+                </td>
+              ))}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
 
-    <h2 id="moving">Moving from another tree app</h2>
-    <p>Export your trees to Excel from the other app, then use <strong>+ New structure › Import from Excel or CSV</strong>. Canopy reads the hierarchy and the work item keys. See <a href={u('docs/import-export/')}>Import and export</a>.</p>
+    <p class="meta">A dash means we did not compare that line. It does not mean the feature is missing.</p>
+
+    <h2 id="structure-only">What Structure has that Canopy does not</h2>
+    <ul>
+      <li>Larger trees: <a href={S.limit}>30,000 work items</a> in a structure, against 5,000 rows in Canopy.</li>
+      <li>Gantt charts, baselines and dependency management, in the <a href={S.price}>Advanced edition</a>.</li>
+      <li>A <a href={S.api}>public REST API</a>.</li>
+      <li>SOC 2 and ISO 27001 certifications, as stated on its <a href={S.listing}>Marketplace listing</a>. Canopy has no certifications of its own yet.</li>
+    </ul>
+
+    <h2 id="data">How the two apps keep data</h2>
+    <p>Canopy runs entirely on Atlassian Forge and keeps its data in Forge storage. Structure's Marketplace listing says it stores structure names, permissions and hierarchies outside Atlassian, with <a href={S.residency}>data residency</a> in the US, the EU and Germany. What Canopy stores is listed in our <a href={u('legal/privacy/')}>Privacy policy</a>.</p>
+
+    <h2 id="moving">Moving from Structure</h2>
+    <p>Export a structure to Excel, then use <strong>+ New structure › Import from Excel or CSV</strong> in Canopy. Canopy reads the hierarchy and the work item keys; rules, columns, formulas and permissions are not imported. See <a href={u('docs/import-export/')}>Import and export</a>.</p>
 
     <div class="btns"><a class="btn btn-p" href={SITE.marketplaceUrl}>Try it free on Atlassian Marketplace</a></div>
+    <p class="meta" style="margin-top:32px">Structure is a product of Tempo Software. Jira and Confluence are trademarks of Atlassian. Canopy is not affiliated with either company.</p>
   </article>
 </Base>
