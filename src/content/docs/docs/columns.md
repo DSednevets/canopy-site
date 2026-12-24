@@ -1,6 +1,6 @@
 ---
 title: Columns
-description: "Add progress, roll-up totals, Jira fields and formula columns to a Canopy tree, and choose how each total is counted."
+description: "Add progress, roll-up totals, Jira fields and formula columns to a Canopy tree, then save them together as a view."
 ---
 
 Click **+** at the right of the column headers to add a column:
