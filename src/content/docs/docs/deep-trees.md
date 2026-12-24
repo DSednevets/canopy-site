@@ -1,6 +1,6 @@
 ---
 title: Deeper trees — epics inside epics
-description: Build trees deeper than Jira Standard's epic level by using issue links.
+description: "Build trees deeper than Jira Standard's epic level, such as initiatives above epics, by using issue links as levels."
 ---
 
 Jira Standard allows only one level above stories (the epic). For deeper trees — programmes, research branches, epics inside epics — use a link type as the parent relation, for example a custom type *Hierarchy* with *is parent of* / *is child of*. A Jira admin creates it under **Settings › Work items › Issue linking**.

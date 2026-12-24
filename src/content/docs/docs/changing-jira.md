@@ -1,6 +1,6 @@
 ---
 title: Changing Jira from Canopy
-description: Drag to re-parent, edit fields inline and copy formula values into Jira fields.
+description: "Drag rows to change parents, edit fields inline, create work items and copy formula values into Jira fields, all from a Canopy tree."
 ---
 
 Canopy changes Jira only when **Settings › Jira changes** is on for the structure. The setting covers dragging, editing in place, creating work items and copying values. It is off by default. The *Tree from links* template offers it switched on; untick it before you create the structure if you don't want it.

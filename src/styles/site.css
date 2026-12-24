@@ -30,6 +30,7 @@ p { margin: 0 0 1em; }
 code { font-family: var(--mono); font-size: .9em; background: var(--bg2); border: 1px solid var(--bd); border-radius: 5px; padding: .05em .35em; }
 .wrap { max-width: var(--w); margin: 0 auto; padding: 0 20px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--sf); padding: 8px 12px; z-index: 100; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { left: 8px; }
 .muted { color: var(--mu); }
 

@@ -1,6 +1,6 @@
 ---
 title: Automation rules
-description: Rules that add, filter, group and sort work items in a Canopy tree.
+description: "How to write rules that add, filter, group and sort work items, so a Canopy tree builds itself and stays up to date in Jira Cloud."
 ---
 
 Rules build the tree for you. Open **Automation** to see them. They run from top to bottom:

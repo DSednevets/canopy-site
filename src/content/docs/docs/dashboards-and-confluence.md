@@ -1,6 +1,6 @@
 ---
 title: Dashboards and Confluence
-description: Show a Canopy structure on a Jira dashboard or a Confluence page.
+description: "Show a Canopy tree on a Jira dashboard with the gadget, or on a Confluence page with the macro."
 ---
 
 ## Jira dashboard

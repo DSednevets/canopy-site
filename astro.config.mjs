@@ -16,6 +16,10 @@ export default defineConfig({
       description: 'User guide for Canopy — work item trees for Jira Cloud.',
       logo: { src: './src/assets/logo.svg', alt: '' },
       favicon: '/logo.svg',
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: `${site}${base}og.png` } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Canopy: work item trees for Jira' } },
+      ],
       customCss: ['./src/styles/docs.css'],
       components: { SocialIcons: './src/components/DocsNav.astro' },
       lastUpdated: false,

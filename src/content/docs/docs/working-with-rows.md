@@ -1,6 +1,6 @@
 ---
 title: Working with rows
-description: Add, move, hide and remove rows and folders in a Canopy tree.
+description: "Add, move, hide and remove rows and folders in a Canopy tree, and see which row actions also change Jira."
 ---
 
 Right-click a row, or use **⋯** at its right end:

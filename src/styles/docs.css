@@ -14,6 +14,6 @@
 .docs-nav { display: flex; align-items: center; gap: 1rem; font-size: var(--sl-text-sm); }
 .docs-nav a { color: var(--sl-color-gray-2); text-decoration: none; font-weight: 500; }
 .docs-nav a:hover { color: var(--sl-color-white); }
-.docs-nav a.try { background: var(--sl-color-accent); color: #fff; padding: .4rem .8rem; border-radius: .5rem; font-weight: 600; }
+.docs-nav a.try { background: #14744a; color: #fff; padding: .4rem .8rem; border-radius: .5rem; font-weight: 600; }
 :root[data-theme='light'] .docs-nav a.try { color: #fff; }
 .docs-nav a.try:hover { filter: brightness(1.1); color: #fff; }

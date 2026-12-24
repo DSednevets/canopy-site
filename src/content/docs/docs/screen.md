@@ -1,6 +1,6 @@
 ---
 title: The screen
-description: Structures panel, top bar and tree in Canopy.
+description: "A tour of the Canopy screen in Jira: the structures panel, the top bar with views and search, and the tree itself."
 ---
 
 - **Left panel** — your structures. Star the ones you use most. Collapse the panel with **«** for more room.

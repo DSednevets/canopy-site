@@ -6,12 +6,30 @@ interface Props {
   title: string;
   description: string;
   wide?: boolean;
+  /** Longer title for search results; the default is "title · Canopy". */
+  seoTitle?: string;
 }
-const { title, description, wide = false } = Astro.props;
-const fullTitle = title === SITE.name ? SITE.listingName : `${title} · ${SITE.name}`;
+const { title, description, wide = false, seoTitle } = Astro.props;
+const fullTitle = seoTitle ?? (title === SITE.name ? SITE.listingName : `${title} · ${SITE.name}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(u('og.png'), Astro.site);
 const path = Astro.url.pathname;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${new URL(u(''), Astro.site)}#org`, name: SITE.name, url: new URL(u(''), Astro.site), logo: new URL(u('apple-touch-icon.png'), Astro.site), email: VENDOR.supportEmail },
+    {
+      '@type': 'SoftwareApplication',
+      name: SITE.listingName,
+      description: SITE.tagline,
+      url: new URL(u(''), Astro.site),
+      image: og,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Jira Cloud',
+      publisher: { '@id': `${new URL(u(''), Astro.site)}#org` },
+    },
+  ],
+};
 const year = new Date().getFullYear();
 ---
 
@@ -31,7 +49,10 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image:alt" content="Canopy: work item trees for Jira" />
     <meta name="twitter:card" content="summary_large_image" />
+    {path === u('') && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
       (() => {
         const t = localStorage.getItem('starlight-theme');

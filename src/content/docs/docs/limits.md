@@ -1,6 +1,6 @@
 ---
 title: Limits and good to know
-description: Row limits, update timing and theme behaviour in Canopy.
+description: "Row limits, how fast trees update after a change in Jira, and other things worth knowing before you plan with Canopy."
 ---
 
 | Limit | Value |
