@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://canopy-trees.com/sitemap-index.xml

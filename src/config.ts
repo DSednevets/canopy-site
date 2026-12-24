@@ -33,7 +33,7 @@ export const NAV = [
   { href: 'support/', label: 'Support' },
 ];
 
-/** Prefix an internal path with the deployment base (GitHub Pages serves under /canopy-site/). */
+/** Prefix an internal path with the deployment base ("/" on canopy-trees.com). */
 export function u(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   return base + path.replace(/^\//, '');

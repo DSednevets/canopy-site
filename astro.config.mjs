@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// SITE_URL / BASE_PATH let the same code run on GitHub Pages (project path) and on the final domain.
-const site = process.env.SITE_URL || 'https://dsednevets.github.io';
-const base = process.env.BASE_PATH ?? '/canopy-site';
+// Served from the root of the custom domain. SITE_URL / BASE_PATH can override this for a preview deploy.
+const site = process.env.SITE_URL || 'https://canopy-trees.com';
+const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
   site,

@@ -7,7 +7,7 @@ Astro + Starlight, static, no server.
 
 ```
 npm install
-npm run dev        # http://localhost:4321/canopy-site/
+npm run dev        # http://localhost:4321/
 npm run build      # output in dist/
 npm run check      # fails while TODO placeholders remain (run after build)
 ```
@@ -26,4 +26,5 @@ Page URLs are linked from the Marketplace listing and from the app: do not renam
 ## Deploy
 
 GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`.
-Once a custom domain is set, add repository variables `SITE_URL=https://<domain>` and `BASE_PATH=root`, and a `public/CNAME` file.
+Production address: https://canopy-trees.com (custom domain set in the repository's Pages settings; DNS in Cloudflare).
+The old https://dsednevets.github.io/canopy-site/ address redirects there.
